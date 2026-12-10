@@ -5,7 +5,7 @@
 `baton-privx` is a connector for PrivX built using the [Baton SDK](https://github.com/conductorone/baton-sdk).
 It communicates with the privx API to sync data about groups, and users.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 # Getting Started
 
@@ -21,13 +21,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_DOMAIN_URL=domain_url -e BATON_API_KEY=apiKey -e BATON_USERNAME=username public.ecr.aws/conductorone/baton-privx:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-privx/cmd/baton-privx@main
 
 BATON_API_CLIENT_ID=00000000-0000-0000-0000-000000000000 BATON_API_CLIENT_SECRET=Z2ltbWUgY2hlZXNlYnVyZ2Vy BATON_BASE_URL=https://privx.example.com/ BATON_OAUTH_CLIENT_ID=privx-external BATON_OAUTH_CLIENT_SECRET=aGV5IHdhc3N1cA baton-privx
